@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>水のある暮らしへ</title>
-<meta name="description" content="声を合わせる学びが、八代の井戸復旧を支える力になる。約2分の映像です。">
+<meta name="description" content="声を合わせる学びが、八代の井戸復旧を支える力になる。約3分の映像です。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="水のある暮らしへ">
-<meta property="og:description" content="熊本・八代 井戸復旧支援。声を合わせる学びが、誰かの暮らしを支える力になる。約2分の映像です。">
+<meta property="og:description" content="熊本・八代 井戸復旧支援。声を合わせる学びが、誰かの暮らしを支える力になる。約3分の映像です。">
 <meta property="og:url" content="https://ehonnakagawa-lang.github.io/yatsushiro-katakamuna/movie/">
 <meta property="og:image" content="https://ehonnakagawa-lang.github.io/yatsushiro-katakamuna/movie/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -156,7 +156,7 @@ const paint=t=>{
    for(const[e,a]of l)e.style.opacity=a?cl((p-a)/w):cl((p+w*.6)/w);
    if(s.id==='end')pin.style.opacity=cl((p+.25)/.1);else pin.style.opacity=cl((1-p)/Math.min(.07,w)+.02)}
   if(!calm)for(const e of rs){const r=e.getBoundingClientRect(),c=(r.top+r.height/2)/vh;e.style.opacity=cl((.96-c)/.16)*cl((c-.02)/.12)}
-  const sp=cl((prog($('site'))-.05)/.915);try{const doc=pan.contentDocument;if(doc){doc.documentElement.style.scrollBehavior='auto';pan.contentWindow.scrollTo(0,sp*Math.max(0,doc.documentElement.scrollHeight-pan.clientHeight))}}catch(e){}
+  
   const dawn=cl((prog($('voice'))-.0)/1)*.3+cl(prog($('sum')))*.15+cl(prog($('roll')))*.25+cl(prog($('end'))/.3)*.3;
   day.style.opacity=dawn;$('veil').style.opacity=.12+.28*Math.sin(Math.PI*cl(dawn));
   if(!calm){const z=`scale(${1.02+P*.16})`;night.style.transform=day.style.transform=z}
@@ -164,11 +164,25 @@ const paint=t=>{
   $('visit').classList.toggle('on',(y>vh*.5||on)&&rt>.8);
   if(!calm)$('roll').style.opacity=cl((et-.2)/.18);
   $('bar').classList.toggle('on',y>vh*.5||on)}
+ // Keep fractional playback position for a smooth, composited preview.
+ try{
+  const doc=pan.contentDocument;
+  if(doc?.body){
+   if(!doc.getElementById('movie-preview-style')){
+    const style=doc.createElement('style');style.id='movie-preview-style';
+    style.textContent='html{overflow:hidden!important;scroll-behavior:auto!important}body{will-change:transform;transform-origin:top left}header{position:static!important}.mobilebar,.toast{display:none!important}';
+    doc.head.appendChild(style);pan.contentWindow.scrollTo(0,0);
+   }
+   const section=$('site'),p=-(section.offsetTop-pos)/Math.max(1,section.offsetHeight-innerHeight);
+   const sp=cl((p-.05)/.915);
+   doc.body.style.transform='translate3d(0,'+(-sp*Math.max(0,doc.body.offsetHeight-pan.clientHeight)).toFixed(3)+'px,0)';
+  }
+ }catch(e){}
  const a=cl((prog($('sum'))-.3)/.2)*cl((1.25-prog($('roll')))/.3);
  cx.clearRect(0,0,W,H);
  if(a>0)for(let i=0;i<100;i++){const q=lamps[i],k=q.on?cl(a*2-i/100):a*.16,tw=calm?1:.82+.18*Math.sin(t/900+q.f),R=q.r*(q.on?9:4),yy=calm?0:Math.sin(t/2600+q.f)*7;cx.globalAlpha=k*tw;cx.drawImage(glow,q.x*W-R,q.y*H-R+yy,R*2,R*2)}
  cx.globalAlpha=1};
-const au=$('au');let on=false,pos=0,pt=0,vel=0;const DUR=[['open',2.5],['tap',10],['voice',10],['site',56],['sum',11],['roll',32],['end',10]];
+const au=$('au');let on=false,pos=0,pt=0,vel=0;const DUR=[['open',2.5],['tap',10],['voice',10],['site',90],['sum',11],['roll',44],['end',10]];
 let at=[0,0];
 const edge=i=>{const e=$(DUR[i][0]);return i<6?$(DUR[i+1][0]).offsetTop:e.offsetTop+e.offsetHeight-innerHeight};
 const speed=()=>{for(let i=0;i<7;i++){const b=edge(i),a=$(DUR[i][0]).offsetTop;if(pos<b||i===6){at=[i,(pos-a)/(b-a)];return(b-a)/DUR[i][1]}}};;
@@ -192,3 +206,4 @@ const tick=t=>{const dt=Math.min(.1,(t-pt)/1000);pt=t;
  paint(t);requestAnimationFrame(tick)};
 size();label();requestAnimationFrame(tick);
 }</script></body></html>
+
