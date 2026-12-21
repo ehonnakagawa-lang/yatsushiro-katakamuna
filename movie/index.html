@@ -71,7 +71,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offs
 </style>
 <section id="site" class="scene"><div class="pin">
 <h2 data-a="0"><span>ひとつの講座が</span><span>はじまります。</span></h2>
-<div class="screen" data-a=".005"><picture><source media="(min-width:800px)" srcset="site-w.jpg"><img id="pan" src="site-m.jpg" alt="支援サイト「水のある暮らしへ」の画面。参加費全額を八代市の井戸復旧支援へ寄付する、全11回のオンライン講座の案内"></picture></div>
+<div class="screen" data-a=".005"><iframe id="pan" src="../" title="最新の支援サイト：参加費全額を八代の井戸復旧支援へ" style="display:block;width:100%;height:100%;border:0;background:white" tabindex="-1"></iframe></div>
 </div></section>
 
 <style>
@@ -83,9 +83,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offs
 <p class="t" data-a="-.09">寄せられた思い</p>
 <p class="n" data-a="-.05">241,000<span>円</span></p>
 <p class="small" data-a="-.02">支援金額　2026年12月16日現在</p>
-<p class="t gap" data-a=".2">ひとつ、またひとつ。<br>25の灯りがともりました。</p>
+<p class="t gap" data-a=".2">ひとつ、またひとつ。<br>28の灯りがともりました。</p>
 <p class="t" data-a=".36">めざすのは、100の声。</p>
-<p class="small" data-a=".4">灯りは申込フォームの回答25件です。<br>参加人数や入金確認済みの人数ではありません。</p>
+<p class="small" data-a=".4">2026年12月22日現在、お申し込み28名。<br>入金確認済み人数を示すものではありません。</p>
 </div></section>
 
 <style>
@@ -137,13 +137,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offs
 <audio id="au" src="utahi.mp3" preload="auto"></audio>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-$('names').innerHTML=["おひろちゃん","るるの","たなかようこ","酒井友理","縄田弘子","山本剛","荒木伸子","佐藤智子","ちえぞう","乙川エリザベス","かん","（有）会津農園","宮村麻未","斉藤 裕弘","竣一・圭梧・彩樺","さとこ","iroiro  代表　下登美紀","上村 貴之"].map(n=>`<li class="r">${n}<small>様</small></li>`).join('');
+$('names').innerHTML=["おひろちゃん","るるの","たなかようこ","酒井友理","山本剛","荒木伸子","佐藤智子","ちえぞう","乙川エリザベス","かん","（有）会津農園","宮村麻未","斉藤 裕弘","竣一・圭梧・彩樺","さとこ","iroiro  代表　下登美紀","上村 貴之"].map(n=>`<li class="r">${n}<small>様</small></li>`).join('');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scenes=[...document.querySelectorAll('.scene')].map(s=>({s,pin:s.firstElementChild,l:[...s.querySelectorAll('[data-a]')].map(e=>[e,+e.dataset.a])}));
 const rs=[...document.querySelectorAll('.r')],root=document.documentElement,night=$('night'),day=$('day'),pan=$('pan');
 const cv=$('lights'),cx=cv.getContext('2d');let W,H,lamps=[];
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(let i=0;i<100;i++)lamps.push({x:rnd(),y:.1+.82*rnd(),r:1.5+rnd()*2.2,f:rnd()*6.3,on:i%4===0});
+for(let i=0;i<100;i++)lamps.push({x:rnd(),y:.1+.82*rnd(),r:1.5+rnd()*2.2,f:rnd()*6.3,on:i<28});
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
 const glow=document.createElement('canvas');glow.width=glow.height=64;{const g=glow.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#fffbe8');q.addColorStop(.18,'#ffe9b0cc');q.addColorStop(1,'#ffd98000');g.fillStyle=q;g.fillRect(0,0,64,64)}
 const prog=s=>{const r=s.getBoundingClientRect();return -r.top/Math.max(1,r.height-innerHeight)};
@@ -156,7 +156,7 @@ const paint=t=>{
    for(const[e,a]of l)e.style.opacity=a?cl((p-a)/w):cl((p+w*.6)/w);
    if(s.id==='end')pin.style.opacity=cl((p+.25)/.1);else pin.style.opacity=cl((1-p)/Math.min(.07,w)+.02)}
   if(!calm)for(const e of rs){const r=e.getBoundingClientRect(),c=(r.top+r.height/2)/vh;e.style.opacity=cl((.96-c)/.16)*cl((c-.02)/.12)}
-  const sp=cl((prog($('site'))-.05)/.915),box=pan.closest('.screen');pan.style.transform=`translateY(${-sp*Math.max(0,pan.offsetHeight-box.clientHeight)}px)`;
+  const sp=cl((prog($('site'))-.05)/.915);try{const doc=pan.contentDocument;if(doc){doc.documentElement.style.scrollBehavior='auto';pan.contentWindow.scrollTo(0,sp*Math.max(0,doc.documentElement.scrollHeight-pan.clientHeight))}}catch(e){}
   const dawn=cl((prog($('voice'))-.0)/1)*.3+cl(prog($('sum')))*.15+cl(prog($('roll')))*.25+cl(prog($('end'))/.3)*.3;
   day.style.opacity=dawn;$('veil').style.opacity=.12+.28*Math.sin(Math.PI*cl(dawn));
   if(!calm){const z=`scale(${1.02+P*.16})`;night.style.transform=day.style.transform=z}
