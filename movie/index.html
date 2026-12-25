@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offs
 <main><section id="open" class="scene"><div class="pin">
 <p>熊本・八代 井戸復旧支援</p>
 <h1 class="v">水のある<br>暮らしへ</h1>
-<div class="foot"><button class="btn" id="start">音楽とともに上映する</button><p class="small">約3分。音が出ます</p><a class="small" href="reel.html?v=credits-20261225-311000" style="color:inherit">支援者名入りの動画を見る（1分41秒）</a></div>
+<div class="foot"><button class="btn" id="start">音楽とともに上映する</button><p class="small">約3分。音が出ます</p><a class="small" href="reel.html?v=credits19-20261225-311000" style="color:inherit">支援者名入りの動画を見る（1分41秒）</a></div>
 </div></section>
 
 <style>
@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offs
 <audio id="au" src="utahi.mp3" preload="auto"></audio>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-$('names').innerHTML=["おひろちゃん","るるの","たなかようこ","酒井友理","山本剛","荒木伸子","佐藤智子","ちえぞう","乙川エリザベス","かん","（有）会津農園","宮村麻未","斉藤 裕弘","竣一・圭梧・彩樺","さとこ","iroiro  代表　下登美紀","上村 貴之"].map(n=>`<li class="r">${n}<small>様</small></li>`).join('');
+$('names').innerHTML=["おひろちゃん","るるの","たなかようこ","酒井友理","山本剛","荒木伸子","佐藤智子","ちえぞう","乙川エリザベス","かん","（有）会津農園","宮村麻未","斉藤 裕弘","竣一・圭梧・彩樺","さとこ","iroiro  代表　下登美紀","上村 貴之","秋山　由美子","恵（KEI）"].map(n=>`<li class="r">${n}<small>様</small></li>`).join('');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scenes=[...document.querySelectorAll('.scene')].map(s=>({s,pin:s.firstElementChild,l:[...s.querySelectorAll('[data-a]')].map(e=>[e,+e.dataset.a])}));
 const rs=[...document.querySelectorAll('.r')],root=document.documentElement,night=$('night'),day=$('day'),pan=$('pan');
